@@ -23,7 +23,13 @@ const Helpers = (() => {
     isBlank(text) ? "" : String(text)
       .replace(/(^|[\s([{—–])'(?=\S)/g, "$1‘").replace(/'/g, "’")
       .replace(/(^|[\s([{—–‘])"(?=\S)/g, "$1“").replace(/"/g, "”")
-      .replace(/(\d) (?=[ap]\.?m\b)/gi, "$1\u00a0"); // never splits "4:00 p.m." over two lines
+      .replace(/(\d) (?=[ap]\.?m\b)/gi, "$1\u00a0") // never splits "4:00 p.m." over two lines...
+      .replace(/(\d:\d\d)–(?=\d)/g, "$1\u2060–\u2060"); // ...or "9:30–10:30"
+
+  // Also keeps a full date ("February 20, 2027") and the hours ("10:00 a.m. – 1:00 p.m.") each on one line
+  const whole = text => curly(text)
+    .replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, "$1\u00a0$2,\u00a0$3")
+    .replace(/(\d:\d\d(?:\u00a0[ap]\.?m\.?)?) – (?=\d)/gi, "$1\u00a0–\u00a0");
 
   // "2027-02-20 10:30" (Taiwan time) -> a moment in time, or null when it can't be read
   function parseTaiwanTime(text) {
@@ -92,7 +98,7 @@ const Helpers = (() => {
     return "Check the last line you changed for a missing quote mark, comma or bracket.";
   }
 
-  return { isBlank, filled, escapeHtml, curly, parseTaiwanTime, taiwanDate, countdown, dayLabel, textOn, telLink, handle, safeUrl, typoHint };
+  return { isBlank, filled, escapeHtml, curly, whole, parseTaiwanTime, taiwanDate, countdown, dayLabel, textOn, telLink, handle, safeUrl, typoHint };
 })();
 
 if (typeof module !== "undefined") module.exports = Helpers;
