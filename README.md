@@ -12,28 +12,37 @@ The carnival website. All the words on it live in one file: **`content.js`**.
 
 Anything left empty, like `""`, shows as "Coming soon" by itself.
 
-## Example: add a booth
+## Example: fill in a booth
 
-In `content.js`, find the **BOOTHS PAGE** part. Fill in the first empty card:
+In `content.js`, find the **BOOTHS PAGE** part. Every booth is one movie ticket. Find the ticket you want and type between the quotes. For example, Grade 3 could become:
 
 ```js
-      {
-        name: "Reel Popcorn Co.",
-        sells: "Popcorn",
-        about: "Fresh caramel and cheese popcorn, popped while you wait.",
-        photo: ""
-      },
+          {
+            ticket: "Grade 3",
+            name: "The Popcorn Stand",
+            movie: "The Greatest Showman",
+            about: "Caramel and cheese popcorn, popped while you wait",
+            picture: "tent"
+          },
 ```
 
-To remove a booth, empty the quotes again. Need more than 8? Copy one whole card, from `{` to `},`, and paste it below another one.
+`picture` is the little drawing on the ticket. All the words you can use are listed right above the booths in `content.js`.
 
-## Example: add a photo
+To empty a booth, clear the words between the quotes again. It then says "Coming soon". To add a booth, copy one whole ticket, from `{` to `},`, and paste it below another one.
+
+## Example: change a Spirit Week photo
 
 1. Open the **`images`** folder and choose **Add file**, then **Upload files**.
-2. Drop the photo in and click **Commit changes**. Use a simple file name with no spaces, like `popcorn.jpg`.
-3. In `content.js`, type its name: `photo: "images/popcorn.jpg"`
+2. Drop the photo in and click **Commit changes**. Use a simple file name with no spaces, like `pajamas.jpg`.
+3. In `content.js`, find the day and type the photo's name: `photo: "images/pajamas.jpg"`
+4. Change `photoDescription` too. It's read aloud to people who can't see the photo.
 
-Photos under 1 MB load fastest on phones.
+Photos under 1 MB load fastest on phones. Only use photos you're allowed to use.
+
+## When everything is final
+
+- The red "Details may change" label: in **EVENT DETAILS**, empty it: `note: ""`
+- The "Draft" label on the schedule: in **SCHEDULE PAGE**, empty it too: `label: ""`
 
 ## If the website says "Back in a moment"
 
@@ -53,4 +62,6 @@ Change it in `content.js` as usual. The little preview card that appears when yo
 
 The `assets` folder and the `.html` files are the design.
 
-Photos: [Pexels](https://www.pexels.com/). Fonts: Anton and Archivo, both under the [SIL Open Font License](https://openfontlicense.org/).
+Photos: [Pexels](https://www.pexels.com/), except Taylor Swift on Doppelgänger Day: photo by [Paolo Villanueva](https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_%2853109497801%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped. That license asks for the credit at the bottom of the page, so keep it as long as the photo is on the website.
+
+Fonts: Anton and Archivo, both under the [SIL Open Font License](https://openfontlicense.org/).
