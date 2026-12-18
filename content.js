@@ -462,12 +462,18 @@ const CARNIVAL = {
 
   /* ===================================================================
      HELP PAGE
-     One pass for each way to help. "picture" uses the same words as
+     "form" is the gold button at the top. "label" is the words on it and
+     "link" is where it goes. To take the button off, leave the link empty.
+     Then one pass for each way to help. "picture" uses the same words as
      the booths. The contact at the bottom comes from CONTACTS PAGE below.
      =================================================================== */
   help: {
     title: "How families can help",
     intro: "Every premiere needs a crew. Here's how to join ours.",
+    form: {
+      label: "Parent help form",
+      link: "https://docs.google.com/forms/d/e/1FAIpQLScxvH1hZga4iZ-g6XT_fpbDv15n-98IZwH0QDY49jmnWEHBOg/viewform"
+    },
     pass: "Crew",
     ways: [
       { title: "Donate raffle prizes or money", details: "By Jan 18",                                     picture: "gift" },
