@@ -253,8 +253,9 @@
 
   /* ---------- Help: a crew pass for each way to help ---------- */
   function help() {
-    const s = part("help");
-    return pageSign(s) + `<section class="curtain"><div class="badges" data-part="ways">${listOf(s.ways).map(w => `<article class="badge"${isBlank(w.title) ? " data-soon" : ""}><p class="badge__crew">${say(s.pass) || "Crew"}</p><div class="badge__art">${isBlank(w.title) ? Art.motif("") : picture(w.picture)}</div><div class="badge__words"><h2>${say(w.title) || SOON}</h2>${isBlank(w.details) ? "" : `<p>${say(w.details)}</p>`}</div></article>`).join("")}</div></section>
+    const s = part("help"), form = s.form || {};
+    const formButton = safeUrl(form.link) ? `<p class="more">${button(link(form.link), say(form.label) || "Open the form")}</p>` : "";
+    return pageSign(s) + formButton + `<section class="curtain"><div class="badges" data-part="ways">${listOf(s.ways).map(w => `<article class="badge"${isBlank(w.title) ? " data-soon" : ""}><p class="badge__crew">${say(s.pass) || "Crew"}</p><div class="badge__art">${isBlank(w.title) ? Art.motif("") : picture(w.picture)}</div><div class="badge__words"><h2>${say(w.title) || SOON}</h2>${isBlank(w.details) ? "" : `<p>${say(w.details)}</p>`}</div></article>`).join("")}</div></section>
       <section class="ask">${askWindow()}</section>`;
   }
 

@@ -463,6 +463,10 @@ a.case:hover .case__poster svg { transform: scale(1.05); }
 .ticket .numbers b { font-size: clamp(3rem, 6 * var(--w), 4.9rem); line-height: 1.08; }
 @media (max-width: 350px) { .ticket .numbers b { font-size: 2.5rem; } }
 .more { margin-top: 6px; text-align: center; }
+/* A button right under the first line of a page, with that line's space moved below it */
+.intro + .more { margin: calc(24px - clamp(30px, 4.5 * var(--w), 56px)) 0 clamp(30px, 4.5 * var(--w), 56px); padding: 0 var(--gutter); }
+/* The straps of the crew passes reach up towards it, so it keeps clear of them (phones have no straps) */
+@media (min-width: 601px) { .intro + .more { margin-bottom: max(clamp(30px, 4.5 * var(--w), 56px), 114px - clamp(40px, 5 * var(--w), 72px)); } }
 /* Two boxes to drop your ticket in */
 .draw { padding: 0 var(--gutter) clamp(64px, 8 * var(--w), 110px); }
 .boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(26px, 5 * var(--w), 72px); max-width: 860px; margin-inline: auto; }
